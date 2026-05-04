@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Univers du Rire — La Référence Française de l'Humour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #F5C842;
+  --gold-dark: #C9A227;
+  --black: #0A0A0A;
+  --dark: #111111;
+  --dark2: #1A1A1A;
+  --dark3: #222222;
+  --card: #161616;
+  --border: rgba(245,200,66,0.18);
+  --text: #E8E4D9;
+  --muted: #888880;
+  --red: #E8412A;
+  --teal: #2ABDA8;
+  --radius: 12px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--black);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 0;
+  padding: 0 2rem; height: 62px;
+}
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.7rem; color: var(--gold); letter-spacing: 2px;
+  margin-right: auto; text-decoration: none;
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-logo span { font-size: 1.4rem; }
+.nav-links { display: flex; gap: 0; list-style: none; flex-wrap: wrap; }
+.nav-links a {
+  font-size: .82rem; font-weight: 500; letter-spacing: .5px;
+  color: var(--muted); text-decoration: none; padding: 8px 14px;
+  border-radius: 6px; transition: all .2s;
+  text-transform: uppercase;
+}
+.nav-links a:hover { color: var(--gold); background: rgba(245,200,66,0.07); }
+.nav-cta {
+  margin-left: 12px; background: var(--gold); color: var(--black) !important;
+  font-weight: 700 !important; border-radius: 8px !important;
+  padding: 7px 16px !important; color: var(--black);
+}
+.nav-cta:hover { background: var(--gold-dark) !important; color: var(--black) !important; }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  padding: 100px 2rem 4rem;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(245,200,66,0.08) 0%, transparent 70%),
+              repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(245,200,66,0.03) 60px, rgba(245,200,66,0.03) 61px),
+              repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(245,200,66,0.03) 60px, rgba(245,200,66,0.03) 61px),
+              var(--black);
+  position: relative; overflow: hidden;
+}
+.hero-emoji {
+  font-size: 5rem; margin-bottom: 1rem;
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+
+.hero-tag {
+  display: inline-block; background: rgba(245,200,66,0.12);
+  border: 1px solid var(--border); border-radius: 20px;
+  padding: 5px 16px; font-size: .78rem; color: var(--gold);
+  letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1.4rem;
+}
+h1.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 900; line-height: 1.0;
+  margin-bottom: 1.2rem;
+}
+h1.hero-title em { font-style: italic; color: var(--gold); }
+.hero-sub {
+  font-size: 1.15rem; color: var(--muted); max-width: 600px;
+  line-height: 1.7; margin-bottom: 2.5rem;
+}
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.btn-primary {
+  background: var(--gold); color: var(--black); font-weight: 700;
+  font-size: .95rem; padding: 14px 32px; border-radius: 50px;
+  border: none; cursor: pointer; text-decoration: none;
+  transition: all .25s; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-primary:hover { background: var(--gold-dark); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(245,200,66,0.3); }
+.btn-outline {
+  background: transparent; color: var(--text); font-weight: 600;
+  font-size: .95rem; padding: 13px 30px; border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.15); cursor: pointer;
+  text-decoration: none; transition: all .25s;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+.hero-stats {
+  display: flex; gap: 3rem; margin-top: 3.5rem;
+  flex-wrap: wrap; justify-content: center;
+}
+.stat { text-align: center; }
+.stat-n { font-family: 'Bebas Neue', sans-serif; font-size: 2.6rem; color: var(--gold); line-height: 1; }
+.stat-l { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+
+/* ── SECTION LAYOUT ── */
+section { padding: 90px 2rem; }
+.container { max-width: 1180px; margin: 0 auto; }
+
+.section-label {
+  font-size: .75rem; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold); font-weight: 600; margin-bottom: .7rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800;
+  line-height: 1.2; margin-bottom: 1rem;
+}
+.section-desc {
+  color: var(--muted); font-size: 1.05rem; line-height: 1.7;
+  max-width: 680px; margin-bottom: 3rem;
+}
+.divider { width: 60px; height: 3px; background: var(--gold); border-radius: 2px; margin: 1rem 0 2rem; }
+
+/* ── DEFINITION SECTION ── */
+#definition { background: var(--dark2); }
+.def-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+.def-text p { font-size: 1.08rem; line-height: 1.85; color: var(--text); margin-bottom: 1.2rem; }
+.def-text p strong { color: var(--gold); }
+.def-quote {
+  background: var(--dark3); border-left: 4px solid var(--gold);
+  padding: 1.8rem 2rem; border-radius: 0 var(--radius) var(--radius) 0;
+  margin-top: 2rem;
+}
+.def-quote blockquote {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 1.25rem; line-height: 1.6; color: var(--text);
+  margin-bottom: .7rem;
+}
+.def-quote cite { font-size: .85rem; color: var(--gold); font-style: normal; }
+.def-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.pillar {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.4rem;
+  transition: border-color .2s;
+}
+.pillar:hover { border-color: var(--gold); }
+.pillar-icon { font-size: 1.8rem; margin-bottom: .5rem; }
+.pillar h4 { font-size: .95rem; font-weight: 700; color: var(--gold); margin-bottom: .4rem; }
+.pillar p { font-size: .87rem; color: var(--muted); line-height: 1.6; }
+
+/* ── TYPES OF HUMOR ── */
+#types { background: var(--black); }
+.types-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5rem; }
+.type-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 2rem; position: relative; overflow: hidden;
+  transition: transform .25s, border-color .25s, box-shadow .25s; cursor: default;
+}
+.type-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--accent, var(--gold));
+  opacity: 0; transition: opacity .3s;
+}
+.type-card:hover { transform: translateY(-4px); border-color: var(--accent, var(--gold)); box-shadow: 0 16px 40px rgba(0,0,0,0.4); }
+.type-card:hover::before { opacity: 0.04; }
+.type-badge {
+  display: inline-block; padding: 4px 12px; border-radius: 20px;
+  font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+  background: rgba(245,200,66,0.12); color: var(--gold);
+  margin-bottom: 1rem;
+}
+.type-emoji { font-size: 2.5rem; margin-bottom: .8rem; display: block; }
+.type-card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; margin-bottom: .8rem; }
+.type-card p { font-size: .93rem; line-height: 1.75; color: var(--muted); margin-bottom: 1rem; }
+.type-ex { background: rgba(255,255,255,0.04); border-radius: 8px; padding: .8rem 1rem; }
+.type-ex span { font-size: .8rem; color: var(--gold); font-weight: 600; display: block; margin-bottom: .3rem; text-transform: uppercase; letter-spacing: 1px; }
+.type-ex p { font-size: .88rem; color: var(--text); font-style: italic; margin: 0; }
+
+/* ── THEATER & MEDIA ── */
+#theater { background: var(--dark2); }
+.theater-timeline { position: relative; padding-left: 3rem; }
+.theater-timeline::before { content: ''; position: absolute; left: 12px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+.timeline-item { position: relative; margin-bottom: 2.5rem; }
+.timeline-item::before {
+  content: ''; position: absolute; left: -2.6rem; top: 6px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--gold); border: 3px solid var(--dark2);
+}
+.timeline-item h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; margin-bottom: .4rem; color: var(--gold); }
+.timeline-item p { font-size: .95rem; color: var(--muted); line-height: 1.7; }
+
+.media-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.2rem; margin-top: 3rem; }
+.media-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem; text-align: center;
+  transition: all .2s;
+}
+.media-card:hover { border-color: var(--teal); transform: translateY(-3px); }
+.media-card .icon { font-size: 2.2rem; margin-bottom: .7rem; }
+.media-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: .4rem; }
+.media-card p { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+
+/* ── JOKES TYPES ── */
+#jokes-types { background: var(--black); }
+.joke-accordion { display: flex; flex-direction: column; gap: .8rem; }
+.accordion-item { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.accordion-header {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1.2rem 1.5rem; cursor: pointer; user-select: none;
+  transition: background .2s;
+}
+.accordion-header:hover { background: rgba(245,200,66,0.04); }
+.accordion-num { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--gold); min-width: 40px; }
+.accordion-title { flex: 1; font-weight: 700; font-size: 1rem; }
+.accordion-icon { font-size: 1.2rem; transition: transform .3s; }
+.accordion-item.open .accordion-icon { transform: rotate(180deg); }
+.accordion-body { padding: 0 1.5rem; max-height: 0; overflow: hidden; transition: max-height .4s ease, padding .4s; }
+.accordion-item.open .accordion-body { padding: 0 1.5rem 1.5rem; max-height: 600px; }
+.accordion-body p { font-size: .95rem; color: var(--muted); line-height: 1.75; margin-bottom: .8rem; }
+.accordion-body .example-joke {
+  background: rgba(245,200,66,0.06); border: 1px solid var(--border);
+  border-radius: 8px; padding: 1rem 1.2rem; margin-top: .8rem;
+  font-style: italic; font-size: .93rem; color: var(--text); line-height: 1.6;
+}
+.joke-label { font-size: .75rem; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: .4rem; font-style: normal; }
+
+/* ── VIDEOS ── */
+#videos { background: var(--dark2); }
+.videos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5rem; }
+.video-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: all .2s; }
+.video-card:hover { border-color: var(--gold); transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,0.5); }
+.video-card iframe { width: 100%; height: 210px; display: block; border: none; }
+.video-info { padding: 1.1rem 1.3rem; }
+.video-info h4 { font-size: .97rem; font-weight: 700; margin-bottom: .4rem; }
+.video-info p { font-size: .83rem; color: var(--muted); }
+
+/* ── LIVE JOKES ── */
+#live-jokes { background: var(--black); }
+.jokes-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+.joke-fetch-btn {
+  background: var(--teal); color: var(--black); border: none;
+  font-weight: 700; font-size: .9rem; padding: 11px 22px;
+  border-radius: 8px; cursor: pointer; transition: all .2s;
+  display: flex; align-items: center; gap: 8px;
+}
+.joke-fetch-btn:hover { background: #1da893; transform: translateY(-1px); }
+.joke-fetch-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.joke-category-tabs { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.cat-tab {
+  padding: 7px 16px; border-radius: 20px; font-size: .83rem; font-weight: 600;
+  border: 1px solid var(--border); background: transparent; color: var(--muted);
+  cursor: pointer; transition: all .2s;
+}
+.cat-tab.active { background: var(--gold); color: var(--black); border-color: var(--gold); }
+.cat-tab:hover:not(.active) { border-color: var(--gold); color: var(--gold); }
+
+#jokes-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.2rem; min-height: 200px; }
+.joke-item {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem; position: relative;
+  animation: fadeIn .4s ease;
+}
+@keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+.joke-item .joke-cat-tag {
+  display: inline-block; padding: 3px 10px; border-radius: 20px;
+  font-size: .73rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+  background: rgba(42,189,168,0.12); color: var(--teal); margin-bottom: .9rem;
+}
+.joke-setup { font-size: .97rem; font-weight: 600; line-height: 1.5; margin-bottom: .8rem; color: var(--text); }
+.joke-punchline {
+  font-size: .93rem; color: var(--gold); line-height: 1.5; border-top: 1px solid var(--border);
+  padding-top: .8rem; margin-top: .4rem; font-style: italic;
+}
+.joke-punchline::before { content: '😄 '; }
+.joke-loading {
+  display: flex; align-items: center; justify-content: center;
+  height: 180px; grid-column: 1/-1;
+}
+.spinner {
+  width: 40px; height: 40px; border: 3px solid var(--border);
+  border-top-color: var(--gold); border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to{transform:rotate(360deg)} }
+
+/* ── COMMUNITY POSTS ── */
+#community { background: var(--dark2); }
+.community-layout { display: grid; grid-template-columns: 1fr 380px; gap: 2.5rem; align-items: start; }
+.post-form-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 2rem; position: sticky; top: 80px;
+}
+.post-form-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 1.5rem; }
+.form-group { margin-bottom: 1.2rem; }
+.form-group label { display: block; font-size: .82rem; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: var(--gold); margin-bottom: .5rem; }
+.form-group input, .form-group textarea, .form-group select {
+  width: 100%; background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+  color: var(--text); border-radius: 8px; padding: 11px 14px;
+  font-family: 'DM Sans', sans-serif; font-size: .95rem; outline: none;
+  transition: border-color .2s; resize: vertical;
+}
+.form-group input:focus, .form-group textarea:focus { border-color: var(--gold); }
+.form-group textarea { min-height: 100px; }
+.char-count { text-align: right; font-size: .78rem; color: var(--muted); margin-top: 4px; }
+.submit-btn {
+  width: 100%; background: var(--gold); color: var(--black); font-weight: 700;
+  font-size: .97rem; padding: 13px; border-radius: 8px; border: none; cursor: pointer;
+  transition: all .2s; margin-top: .5rem;
+}
+.submit-btn:hover { background: var(--gold-dark); }
+
+.posts-feed { display: flex; flex-direction: column; gap: 1.5rem; }
+.post-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 1.8rem; transition: border-color .2s;
+  animation: fadeIn .4s ease;
+}
+.post-card:hover { border-color: rgba(245,200,66,0.3); }
+.post-meta { display: flex; align-items: center; gap: .8rem; margin-bottom: 1rem; }
+.post-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; font-weight: 900; color: var(--black); flex-shrink: 0;
+}
+.post-author { font-weight: 700; font-size: .95rem; }
+.post-time { font-size: .8rem; color: var(--muted); }
+.post-tag-badge {
+  margin-left: auto; padding: 3px 10px; border-radius: 20px; font-size: .75rem;
+  font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+}
+.post-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; margin-bottom: .7rem; }
+.post-body { font-size: .95rem; line-height: 1.75; color: var(--muted); margin-bottom: 1.2rem; }
+.post-actions { display: flex; gap: .8rem; align-items: center; }
+.action-btn {
+  display: flex; align-items: center; gap: 6px; padding: 7px 14px;
+  border-radius: 8px; border: 1px solid var(--border); background: transparent;
+  color: var(--muted); font-size: .85rem; cursor: pointer; transition: all .2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.action-btn:hover { border-color: var(--gold); color: var(--gold); }
+.action-btn.liked { border-color: var(--red); color: var(--red); background: rgba(232,65,42,0.08); }
+.action-btn.liked:hover { background: rgba(232,65,42,0.15); }
+
+/* COMMENTS */
+.comments-section {
+  margin-top: 1.2rem; border-top: 1px solid var(--border);
+  padding-top: 1.2rem; display: none;
+}
+.comments-section.open { display: block; }
+.comment-item { display: flex; gap: .8rem; margin-bottom: 1rem; }
+.comment-av {
+  width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--teal), #1a7a6e);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .8rem; font-weight: 700; color: var(--black);
+}
+.comment-bubble { background: rgba(255,255,255,0.04); border-radius: 8px; padding: .7rem 1rem; flex: 1; }
+.comment-bubble .c-author { font-size: .8rem; font-weight: 700; color: var(--gold); margin-bottom: .2rem; }
+.comment-bubble .c-text { font-size: .88rem; color: var(--text); line-height: 1.6; }
+.comment-form { display: flex; gap: .6rem; margin-top: .8rem; }
+.comment-form input {
+  flex: 1; background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+  color: var(--text); border-radius: 8px; padding: 8px 12px;
+  font-family: 'DM Sans', sans-serif; font-size: .88rem; outline: none;
+}
+.comment-form input:focus { border-color: var(--gold); }
+.comment-submit {
+  padding: 8px 14px; background: var(--gold); color: var(--black);
+  border: none; border-radius: 8px; cursor: pointer; font-weight: 700;
+  font-size: .85rem; transition: all .2s;
+}
+.comment-submit:hover { background: var(--gold-dark); }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 1000;
+  background: var(--card); border: 1px solid var(--gold);
+  border-radius: 10px; padding: .9rem 1.4rem;
+  color: var(--text); font-size: .92rem; font-weight: 500;
+  transform: translateY(100px); opacity: 0;
+  transition: all .35s; max-width: 320px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast-icon { margin-right: 8px; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--dark2); border-top: 1px solid var(--border);
+  padding: 3rem 2rem; text-align: center;
+}
+footer .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--gold); letter-spacing: 3px; margin-bottom: .5rem; }
+footer p { font-size: .85rem; color: var(--muted); margin-bottom: .3rem; }
+footer .footer-links { display: flex; justify-content: center; gap: 1.5rem; margin-top: 1.2rem; flex-wrap: wrap; }
+footer .footer-links a { font-size: .83rem; color: var(--muted); text-decoration: none; transition: color .2s; }
+footer .footer-links a:hover { color: var(--gold); }
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px) {
+  .def-grid { grid-template-columns: 1fr; }
+  .community-layout { grid-template-columns: 1fr; }
+  .post-form-card { position: static; }
+}
+@media(max-width:640px) {
+  nav { padding: 0 1rem; }
+  .nav-links { display: none; }
+  section { padding: 60px 1.2rem; }
+  .def-pillars { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero"><span>😄</span> L'UNIVERS DU RIRE</a>
+  <ul class="nav-links">
+    <li><a href="#definition">Définition</a></li>
+    <li><a href="#types">Types</a></li>
+    <li><a href="#theater">Théâtre & Médias</a></li>
+    <li><a href="#jokes-types">Blagues</a></li>
+    <li><a href="#videos">Vidéos</a></li>
+    <li><a href="#live-jokes">Blagues Live</a></li>
+    <li><a href="#community" class="nav-cta">Communauté</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-emoji">😂</div>
+  <div class="hero-tag">🎭 La référence française de l'humour</div>
+  <h1 class="hero-title">L'Art de <em>Faire Rire</em><br>Décrypté</h1>
+  <p class="hero-sub">De l'humour noir à la satire politique, du stand-up au théâtre — explorez l'univers fascinant de la comédie, ses mécanismes, son histoire et sa culture.</p>
+  <div class="hero-btns">
+    <a href="#definition" class="btn-primary">🔍 Explorer l'humour</a>
+    <a href="#community" class="btn-outline">✍️ Rejoindre la communauté</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-n">7+</div><div class="stat-l">Types d'humour</div></div>
+    <div class="stat"><div class="stat-n">∞</div><div class="stat-l">Blagues en direct</div></div>
+    <div class="stat"><div class="stat-n">6</div><div class="stat-l">Vidéos cultes</div></div>
+    <div class="stat"><div class="stat-n">🌍</div><div class="stat-l">100% en Français</div></div>
+  </div>
+</section>
+
+<!-- DEFINITION -->
+<section id="definition">
+  <div class="container">
+    <p class="section-label">📖 Fondements</p>
+    <h2 class="section-title">Qu'est-ce que l'Humour ?</h2>
+    <div class="divider"></div>
+    <div class="def-grid">
+      <div class="def-text">
+        <p>L'<strong>humour</strong> est une faculté intellectuelle et émotionnelle qui permet à l'être humain de percevoir, d'apprécier et de créer des situations, des discours ou des comportements qui provoquent <strong>le rire ou le sourire</strong>. Il s'agit d'un phénomène complexe, à la croisée de la psychologie, de la linguistique, de la philosophie et de la sociologie.</p>
+        <p>Du grec ancien <strong><em>khumós</em></strong> (humeur corporelle), le terme désignait originellement les quatre humeurs censées régir la personnalité humaine. C'est au XVIIe siècle que le sens moderne s'est imposé — un art subtil de voir le décalage entre les apparences et la réalité.</p>
+        <p>Selon <strong>Sigmund Freud</strong>, l'humour est une forme sophistiquée de défense psychologique : il permet d'exprimer ce qui est normalement refoulé, en désamorçant la tension par le rire. Pour <strong>Henri Bergson</strong>, le rire naît du "mécanique plaqué sur du vivant" — quand la rigidité ou la répétition vient contredire la fluidité naturelle de la vie.</p>
+        <p>L'humour n'est jamais innocent. Il <strong>révèle nos tabous, nos angoisses et nos désirs</strong>, tout en les rendant supportables grâce au rire libérateur.</p>
+        <div class="def-quote">
+          <blockquote>« L'humour est la politesse du désespoir. »</blockquote>
+          <cite>— Boris Vian</cite>
+        </div>
+      </div>
+      <div>
+        <div class="def-pillars">
+          <div class="pillar">
+            <div class="pillar-icon">🧠</div>
+            <h4>Mécanisme cognitif</h4>
+            <p>L'humour repose sur la détection d'une incongruité — un écart inattendu entre ce qu'on anticipe et ce qui se produit réellement.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">❤️</div>
+            <h4>Fonction sociale</h4>
+            <p>Le rire partagé crée des liens, atténue les conflits et renforce le sentiment d'appartenance à un groupe.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">⚡</div>
+            <h4>Catharsis émotionnelle</h4>
+            <p>En dédramatisant les situations difficiles, l'humour permet une libération émotionnelle salvatrice face à la douleur ou l'angoisse.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🗣️</div>
+            <h4>Acte de langage</h4>
+            <p>Le comique est profondément lié aux mots : jeux de sens, doubles entendres, syllepses et paralogismes en sont les outils privilégiés.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🎭</div>
+            <h4>Dimension culturelle</h4>
+            <p>L'humour est culturellement situé : ce qui fait rire en France peut laisser de marbre au Japon ou choquer en Allemagne.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🔬</div>
+            <h4>Théorie de la supériorité</h4>
+            <p>Hobbes postulait que le rire naît d'un sentiment de supériorité sur autrui — nous rions de ce qui nous semble inférieur ou ridicule.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TYPES -->
+<section id="types">
+  <div class="container">
+    <p class="section-label">🎨 Classification</p>
+    <h2 class="section-title">Les Grands Types d'Humour</h2>
+    <div class="divider"></div>
+    <p class="section-desc">L'humour ne se résume pas à une seule forme — il se décline en une multitude de registres, chacun avec ses codes, ses mécanismes et son rapport au monde.</p>
+    <div class="types-grid">
+
+      <div class="type-card" style="--accent:#E8412A">
+        <span class="type-emoji">🖤</span>
+        <div class="type-badge" style="background:rgba(232,65,42,0.12);color:#E8412A">Provocateur</div>
+        <h3>Humour Noir</h3>
+        <p>L'humour noir traite de sujets graves — la mort, la maladie, la guerre, les catastrophes — avec détachement et légèreté. Il défie les tabous et force l'auditeur à rire malgré lui de ce qui fait normalement horreur. C'est une forme de résistance psychologique face à l'absurdité de la condition humaine.</p>
+        <div class="type-ex"><span>Exemple</span><p>« Je suis allé à l'enterrement de mon meilleur ami. Le cercueil était trop petit pour lui. C'est le comble pour quelqu'hui qui avait une si grande bouche. »</p></div>
+      </div>
+
+      <div class="type-card" style="--accent:#F5C842">
+        <span class="type-emoji">⚔️</span>
+        <div class="type-badge">Politique</div>
+        <h3>Satire</h3>
+        <p>La satire use de l'ironie, de l'exagération et du ridicule pour critiquer les vices, les injustices et les travers de la société ou du pouvoir. Héritière d'Aristophane et de Voltaire, elle est un outil de subversion politique redoutable. Les Guignols de l'Info, Charlie Hebdo ou les Monty Python en sont des exemples canoniques.</p>
+        <div class="type-ex"><span>Exemple</span><p>Un dirigeant signe une loi interdisant les lois absurdes. La loi est immédiatement annulée car elle-même est une loi absurde.</p></div>
+      </div>
+
+      <div class="type-card" style="--accent:#2ABDA8">
+        <span class="type-emoji">🎭</span>
+        <div class="type-badge" style="background:rgba(42,189,168,0.12);color:#2ABDA8">Imitation</div>
+        <h3>Parodie</h3>
+        <p>La parodie imite de façon comique un genre, une œuvre ou un style reconnaissable pour en souligner les codes ou les ridicules. Elle suppose une connivence culturelle entre le parodiste et son public. Des films comme <em>Scary Movie</em> ou <em>OSS 117</em> illustrent parfaitement ce genre.</p>
+        <div class="type-ex"><span>Exemple</span><p>OSS 117, agent secret français totalement colonialiste et naïf, parodiant les codes du film d'espionnage à la James Bond.</p></div>
+      </div>
+
+      <div class="type-card" style="--accent:#9B59B6">
+        <span class="type-emoji">🌀</span>
+        <div class="type-badge" style="background:rgba(155,89,182,0.12);color:#9B59B6">Décalé</div>
+        <h3>Humour Absurde</h3>
+        <p>L'humour absurde refuse toute logique conventionnelle. Il présente des situations radicalement incohérentes avec un sérieux imperturbable, créant un décalage vertigineux entre la forme et le fond. Camus, Ionesco, et les Monty Python en sont les maîtres incontestés.</p>
+        <div class="type-ex"><span>Exemple</span><p>Dans « La Cantatrice chauve », deux personnages découvrent au fil de la conversation qu'ils vivent ensemble, partagent le même lit et ont la même fille… et qu'il s'agit peut-être de la même personne.</p></div>
+      </div>
+
+      <div class="type-card" style="--accent:#E67E22">
+        <span class="type-emoji">🔎</span>
+        <div class="type-badge" style="background:rgba(230,126,34,0.12);color:#E67E22">Analytique</div>
+        <h3>Humour Critique</h3>
+        <p>L'humour critique dépasse le simple rire pour interroger et dénoncer. Il met en lumière les contradictions du monde avec une précision chirurgicale. Les humoristes comme Coluche, Desproges ou Gad Elmaleh (période française) en ont fait leur marque de fabrique.</p>
+        <div class="type-ex"><span>Exemple</span><p>Coluche : « La liberté de la presse, c'est la liberté de cinquante millionnaires d'imposer leurs idées à cinquante millions de Français. »</p></div>
+      </div>
+
+      <div class="type-card" style="--accent:#3498DB">
+        <span class="type-emoji">😏</span>
+        <div class="type-badge" style="background:rgba(52,152,219,0.12);color:#3498DB">Subtil</div>
+        <h3>Ironie & Sarcasme</h3>
+        <p>L'ironie dit le contraire de ce qu'elle pense, laissant au destinataire le soin de décoder le vrai sens. Plus mordante, l'ironie devient sarcasme quand elle vise à blesser ou humilier. Voltaire en était le maître absolu : « Tout est pour le mieux dans le meilleur des mondes possibles. »</p>
+        <div class="type-ex"><span>Exemple</span><p>« Bravo, vraiment magnifique ce travail rendu avec 3 semaines de retard et plein de coquilles. Tu m'impressionnes. »</p></div>
+      </div>
+
+      <div class="type-card" style="--accent:#27AE60">
+        <span class="type-emoji">🤪</span>
+        <div class="type-badge" style="background:rgba(39,174,96,0.12);color:#27AE60">Populaire</div>
+        <h3>Humour Potache</h3>
+        <p>L'humour potache est spontané, décomplexé, parfois régressif. Il joue sur les calembours, les situations burlesques, les gags visuels et l'irrévérence enfantine. Chaplin, Tati, Les Robins des Bois ou Les Inconnus en sont des représentants emblématiques.</p>
+        <div class="type-ex"><span>Exemple</span><p>Le gag de la glissade sur une peau de banane — archétype du burlesque qui joue sur la surprise et la chute physique inattendue.</p></div>
+      </div>
+
+      <div class="type-card" style="--accent:#E91E8C">
+        <span class="type-emoji">🎤</span>
+        <div class="type-badge" style="background:rgba(233,30,140,0.12);color:#E91E8C">Scénique</div>
+        <h3>Stand-Up Comedy</h3>
+        <p>Le stand-up est un genre où un comédien seul face au public débite un monologue humoristique construit autour d'observations personnelles, sociales ou politiques. Né aux USA, il s'est imposé en France avec des artistes comme Élie Semoun, Muriel Robin, ou plus récemment Ahmed Sylla et Paul Mirabel.</p>
+        <div class="type-ex"><span>Exemple</span><p>Le one-man-show d'Élie Semoun explorant ses personnages grotesques et attachants, mêlant empathie et dérision avec une précision redoutable.</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- THEATER & MEDIA -->
+<section id="theater">
+  <div class="container">
+    <p class="section-label">🎬 Histoire & Culture</p>
+    <h2 class="section-title">L'Humour au Théâtre & dans les Médias</h2>
+    <div class="divider"></div>
+    <div class="def-grid">
+      <div>
+        <p class="section-desc" style="margin-bottom:2rem">Du théâtre antique aux plateformes de streaming, l'humour a traversé les siècles en s'adaptant à chaque époque et chaque support médiatique.</p>
+        <div class="theater-timeline">
+          <div class="timeline-item">
+            <h3>Antiquité grecque (Ve siècle av. J-C)</h3>
+            <p>Aristophane invente la comédie grecque avec ses pièces politiques et satiriques comme <em>Les Nuées</em> ou <em>Lysistrata</em>. Le théâtre comique s'oppose à la tragédie en représentant les citoyens ordinaires avec leurs travers et leurs vices.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>Commedia dell'arte (XVIe siècle)</h3>
+            <p>En Italie, des troupes ambulantes popularisent un théâtre comique improvisé avec des personnages stéréotypés masqués : Arlequin, Pantalon, le Docteur. Ces figures influenceront Molière et le théâtre européen pour des siècles.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>Molière & la comédie classique (XVIIe siècle)</h3>
+            <p>Molière codifie la comédie française avec <em>Le Misanthrope</em>, <em>L'Avare</em>, <em>Tartuffe</em>. Il allie divertissement populaire et critique sociale acide, posant les bases d'un humour typiquement français.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>Le music-hall & le cabaret (XIXe-XXe siècle)</h3>
+            <p>L'Alcazar, les Folies Bergère, le Moulin Rouge inventent le spectacle comique de variété. Les chansonniers satiriques règnent sur Montmartre, ancêtres du stand-up et des Guignols.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>Cinéma muet & burlesque (années 1910-1930)</h3>
+            <p>Chaplin, Buster Keaton et Harold Lloyd révolutionnent l'humour visuel. En France, Max Linder pionnier mondial du comique cinématographique inspire Chaplin lui-même.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>Ère télévisuelle (1950-2000)</h3>
+            <p>Les émissions comiques envahissent le petit écran. <em>Le Muppet Show</em>, <em>Les Guignols de l'Info</em>, <em>Nulle Part Ailleurs</em>, <em>Les Robins des Bois</em> forgent une nouvelle culture de l'humour partagée par des millions de téléspectateurs.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>L'ère numérique & le stand-up (2000-présent)</h3>
+            <p>YouTube, Netflix, TikTok démocratisent et fragmentent l'humour. Le stand-up explose, les mèmes deviennent un langage universel, et les algorithmes façonnent ce qui fait rire une génération entière.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="media-cards">
+          <div class="media-card">
+            <div class="icon">🎭</div>
+            <h4>Théâtre de boulevard</h4>
+            <p>Vaudevilles, comédies légères et quiproquos amoureux — un genre typiquement parisien qui règne sur les Grands Boulevards depuis le XIXe siècle.</p>
+          </div>
+          <div class="media-card">
+            <div class="icon">🎬</div>
+            <h4>Cinéma comique français</h4>
+            <p>De Louis de Funès à Dany Boon (<em>Bienvenue chez les Ch'tis</em>), le cinéma comique français a produit certains des plus grands succès populaires de l'histoire.</p>
+          </div>
+          <div class="media-card">
+            <div class="icon">📺</div>
+            <h4>Séries & Sitcoms</h4>
+            <p>Des <em>Feux de l'Amour</em> parodiés aux séries Netflix comme <em>Lupin</em>, l'humour s'invite dans tous les formats télévisuels contemporains.</p>
+          </div>
+          <div class="media-card">
+            <div class="icon">📻</div>
+            <h4>Radio & Podcasts</h4>
+            <p>Le masque et la plume, Les Grosses Têtes, ou les podcasts comme <em>Bliss Stories</em> — l'audio reste un medium de choix pour l'humour parlé.</p>
+          </div>
+          <div class="media-card">
+            <div class="icon">🎤</div>
+            <h4>Festival de l'Humour</h4>
+            <p>Montreux, Juste pour Rire à Montréal, le Festival de l'Humour à Paris — des rendez-vous incontournables qui consacrent les nouveaux talents comiques.</p>
+          </div>
+          <div class="media-card">
+            <div class="icon">📱</div>
+            <h4>Humour 2.0 & Mèmes</h4>
+            <p>Instagram, TikTok, Twitter — les nouvelles formes de l'humour passent par le mème, le gif et la vidéo virale de 15 secondes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOKES TYPES -->
+<section id="jokes-types">
+  <div class="container">
+    <p class="section-label">🃏 Anatomie</p>
+    <h2 class="section-title">Les Types de Blagues Décryptés</h2>
+    <div class="divider"></div>
+    <p class="section-desc">Une blague n'est pas qu'une blague — c'est un mécanisme précis qui obéit à des règles rhétoriques et psychologiques bien définies.</p>
+    <div class="joke-accordion">
+
+      <div class="accordion-item open">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span class="accordion-num">01</span>
+          <span class="accordion-title">Le Calembour (Jeu de Mots)</span>
+          <span class="accordion-icon">▼</span>
+        </div>
+        <div class="accordion-body">
+          <p>Le calembour exploite la polysémie ou l'homophonie de la langue française pour créer un effet de surprise comique. Il repose sur un mot (ou groupe de mots) qui peut être compris de deux façons différentes. La tension entre les deux sens produit le rire.</p>
+          <p>C'est l'une des formes les plus anciennes de l'humour linguistique. Cicéron en usait déjà dans ses discours. En français, la richesse des homophones (son/sont, vers/verre/vert) offre un terrain de jeu extraordinaire.</p>
+          <div class="example-joke"><span class="joke-label">Exemple</span>— Pourquoi les plongeurs plongent-ils toujours en arrière et jamais en avant ?<br>— Parce que sinon ils tomberaient dans le bateau.</div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span class="accordion-num">02</span>
+          <span class="accordion-title">La Blague Question-Réponse</span>
+          <span class="accordion-icon">▼</span>
+        </div>
+        <div class="accordion-body">
+          <p>Structure en deux temps : une question qui crée une attente précise, et une réponse qui trompe complètement cette attente pour créer la surprise. C'est la structure de blague la plus universelle — elle se retrouve dans toutes les cultures et toutes les langues.</p>
+          <p>Le mécanisme repose sur le "principe de coopération" de Grice : l'interlocuteur anticipe une réponse logique. La chute (punch line) trahit cette attente de façon inattendue mais qui, rétrospectivement, fait sens.</p>
+          <div class="example-joke"><span class="joke-label">Exemple</span>— Pourquoi les oiseaux volent-ils vers le sud en hiver ?<br>— Parce que c'est trop loin à pied !</div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span class="accordion-num">03</span>
+          <span class="accordion-title">La Blague avec Mise en Situation</span>
+          <span class="accordion-icon">▼</span>
+        </div>
+        <div class="accordion-body">
+          <p>Ces blagues construisent un mini-récit avec des personnages, un contexte et une situation. Elles créent une attente narrative qui est renversée par la chute. Les personnages récurrents (le Belge, le Marseillais, le père Noël, le médecin) permettent des raccourcis culturels efficaces.</p>
+          <p>La mise en situation active notre imagination et notre empathie — nous nous projetons dans la scène. Cette identification renforce l'effet comique de la chute car nous sommes nous-mêmes "piégés" par le récit.</p>
+          <div class="example-joke"><span class="joke-label">Exemple</span>Un homme arrive chez le médecin et dit : « Docteur, j'ai l'impression d'être invisible. » Le médecin répond : « Ah, qui est là ? »</div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span class="accordion-num">04</span>
+          <span class="accordion-title">Le Jeu sur les Stéréotypes</span>
+          <span class="accordion-icon">▼</span>
+        </div>
+        <div class="accordion-body">
+          <p>Ces blagues utilisent des représentations culturelles partagées pour créer de la connivence. Elles peuvent renforcer ou subvertir les clichés selon leur traitement. L'humour de stéréotype est à double tranchant : il peut être fédérateur (rire avec) ou excluant (rire de).</p>
+          <p>Les blagues sur les Belges en France, les blagues sur les Scots en Angleterre ou sur les blondes fonctionnent parce que tout le monde connaît le stéréotype en question — même si personne n'y croit vraiment.</p>
+          <div class="example-joke"><span class="joke-label">Exemple</span>Un Marseillais raconte : « L'autre jour, j'ai pêché un poisson tellement grand que la photo que j'ai prise pesait deux kilos. »</div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span class="accordion-num">05</span>
+          <span class="accordion-title">L'Anti-blague & le Second Degré</span>
+          <span class="accordion-icon">▼</span>
+        </div>
+        <div class="accordion-body">
+          <p>L'anti-blague renverse la convention même de la blague. Elle pose une structure attendue puis refuse volontairement de livrer la chute, ou livre une chute délibérément absurde et sans sens. Le rire vient de la déception comique elle-même — un méta-humour qui joue avec les codes du genre.</p>
+          <p>Ce type d'humour suppose un public initié qui maîtrise les conventions de la blague classique. Il est caractéristique de l'humour contemporain déconstruit (Internet, mèmes absurdes).</p>
+          <div class="example-joke"><span class="joke-label">Exemple</span>— Tu connais la blague du vent ?<br>— Non.<br>— ...<br>— ...<br>— C'est dans l'air.</div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span class="accordion-num">06</span>
+          <span class="accordion-title">La Blague Surréaliste & Absurde</span>
+          <span class="accordion-icon">▼</span>
+        </div>
+        <div class="accordion-body">
+          <p>Dans la blague absurde, la logique est délibérément brisée. Il n'y a pas de sens caché à chercher — l'incohérence est le message. L'humour naît du vertige que provoque une situation ou un raisonnement qui semble suivre une logique mais débouche sur le néant.</p>
+          <p>Le surréalisme d'André Breton a profondément influencé ce type d'humour en France. Les Monty Python l'ont codifié pour la culture anglo-saxonne. Aujourd'hui, le mème "absurde" sur Internet en est l'héritier direct.</p>
+          <div class="example-joke"><span class="joke-label">Exemple</span>Un homme entre dans une bibliothèque et commande un hamburger avec des frites. Le bibliothécaire lui dit : « Monsieur, c'est une bibliothèque. » L'homme baisse la voix : « Désolé. Un hamburger avec des frites, s'il vous plaît. »</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+  <div class="container">
+    <p class="section-label">▶️ Médiathèque</p>
+    <h2 class="section-title">Vidéos Cultes de l'Humour</h2>
+    <div class="divider"></div>
+    <p class="section-desc">Une sélection de vidéos emblématiques qui illustrent la diversité et la richesse de l'humour francophone et mondial.</p>
+    <div class="videos-grid">
+
+      <div class="video-card">
+        <iframe src="https://www.youtube.com/embed/GZClHv0JqyM" title="Les Inconnus" allowfullscreen loading="lazy"></iframe>
+        <div class="video-info">
+          <h4>Les Inconnus — Les Calembours</h4>
+          <p>Le duo mythique français dans un sketch sur les jeux de mots et les calembours à la française.</p>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <iframe src="https://www.youtube.com/embed/6DZYPA7veCk" title="Monty Python" allowfullscreen loading="lazy"></iframe>
+        <div class="video-info">
+          <h4>Monty Python — Humour Absurde</h4>
+          <p>Les maîtres britanniques de l'absurde dans un sketch qui illustre parfaitement leur art du non-sens délibéré.</p>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <iframe src="https://www.youtube.com/embed/NvS351QKFV4" title="Coluche" allowfullscreen loading="lazy"></iframe>
+        <div class="video-info">
+          <h4>Coluche — Le Génie de la Satire</h4>
+          <p>Le grand Coluche dans un de ses monologues légendaires, mêlant critique sociale et humour populaire.</p>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <iframe src="https://www.youtube.com/embed/dLECCmKnDQg" title="Charlie Chaplin" allowfullscreen loading="lazy"></iframe>
+        <div class="video-info">
+          <h4>Charlie Chaplin — Le Burlesque Universel</h4>
+          <p>Charlot, icône du cinéma muet, dans une séquence qui transcende les barrières culturelles et temporelles.</p>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <iframe src="https://www.youtube.com/embed/W1QLSL5ZxhM" title="Humour Noir" allowfullscreen loading="lazy"></iframe>
+        <div class="video-info">
+          <h4>L'Humour Noir — Analyse & Exemples</h4>
+          <p>Une exploration de l'humour noir, ses mécanismes psychologiques et ses représentants les plus emblématiques.</p>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <iframe src="https://www.youtube.com/embed/kKkJjicYVkE" title="Desproges" allowfullscreen loading="lazy"></iframe>
+        <div class="video-info">
+          <h4>Pierre Desproges — Le Maître du Verbe</h4>
+          <p>L'une des performances les plus brillantes du plus grand satiriste français, maître inégalé de la langue et de l'ironie.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LIVE JOKES -->
+<section id="live-jokes">
+  <div class="container">
+    <p class="section-label">⚡ En Direct</p>
+    <h2 class="section-title">Blagues du Moment</h2>
+    <div class="divider"></div>
+    <div class="jokes-header">
+      <p style="color:var(--muted);font-size:.95rem">Blagues récupérées en temps réel depuis des APIs humoristiques mondiales, traduites pour vous.</p>
+      <button class="joke-fetch-btn" id="fetchBtn" onclick="fetchJokes()">
+        🔄 Nouvelles blagues
+      </button>
+    </div>
+    <div class="joke-category-tabs">
+      <button class="cat-tab active" onclick="filterJokes('all', this)">Toutes</button>
+      <button class="cat-tab" onclick="filterJokes('Programming', this)">💻 Tech</button>
+      <button class="cat-tab" onclick="filterJokes('Misc', this)">🎲 Divers</button>
+      <button class="cat-tab" onclick="filterJokes('Pun', this)">😏 Jeux de mots</button>
+      <button class="cat-tab" onclick="filterJokes('Dark', this)">🖤 Sombre</button>
+    </div>
+    <div id="jokes-container">
+      <div class="joke-loading"><div class="spinner"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section id="community">
+  <div class="container">
+    <p class="section-label">👥 Communauté</p>
+    <h2 class="section-title">Le Mur du Rire</h2>
+    <div class="divider"></div>
+    <p class="section-desc">Partagez vos blagues, anecdotes et réflexions sur l'humour. Commentez, réagissez et faites rire la communauté !</p>
+    <div class="community-layout">
+
+      <!-- POSTS FEED -->
+      <div class="posts-feed" id="postsFeed">
+        <!-- Posts injected by JS -->
+      </div>
+
+      <!-- POST FORM -->
+      <div>
+        <div class="post-form-card">
+          <h3>✍️ Publiez votre humour</h3>
+          <div class="form-group">
+            <label>Votre pseudo</label>
+            <input type="text" id="postAuthor" placeholder="Ex: LeMaestroduRire" maxlength="30">
+          </div>
+          <div class="form-group">
+            <label>Titre de votre post</label>
+            <input type="text" id="postTitle" placeholder="Ex: Ma meilleure blague du lundi..." maxlength="80">
+          </div>
+          <div class="form-group">
+            <label>Catégorie</label>
+            <select id="postTag">
+              <option value="Blague">🃏 Blague</option>
+              <option value="Satire">⚔️ Satire</option>
+              <option value="Absurde">🌀 Absurde</option>
+              <option value="Anecdote">📖 Anecdote</option>
+              <option value="Réflexion">💭 Réflexion</option>
+              <option value="Humour Noir">🖤 Humour Noir</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Votre contenu</label>
+            <textarea id="postBody" placeholder="Écrivez votre blague, anecdote ou réflexion humoristique..." maxlength="500" oninput="updateChar(this)"></textarea>
+            <div class="char-count"><span id="charCount">0</span>/500</div>
+          </div>
+          <button class="submit-btn" onclick="publishPost()">🚀 Publier sur le Mur</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">😄 L'UNIVERS DU RIRE</div>
+  <p>La référence française de l'humour — explorer, comprendre et partager le rire.</p>
+  <p style="margin-top:.3rem;font-size:.78rem">Contenu éducatif et communautaire · Blagues via JokeAPI · Fait avec ❤️ en France</p>
+  <div class="footer-links">
+    <a href="#definition">Définition</a>
+    <a href="#types">Types d'humour</a>
+    <a href="#theater">Théâtre & Médias</a>
+    <a href="#jokes-types">Types de blagues</a>
+    <a href="#videos">Vidéos</a>
+    <a href="#live-jokes">Blagues Live</a>
+    <a href="#community">Communauté</a>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span class="toast-icon"></span><span id="toastMsg"></span></div>
+
+<script>
+// ── ACCORDION ──
+function toggleAccordion(header) {
+  const item = header.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+// ── TOAST ──
+function showToast(msg, icon='✅') {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.querySelector('.toast-icon').textContent = icon;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ── CHAR COUNT ──
+function updateChar(el) {
+  document.getElementById('charCount').textContent = el.value.length;
+}
+
+// ── LIVE JOKES (JokeAPI) ──
+let allJokes = [];
+let currentFilter = 'all';
+
+const catColors = {
+  'Programming': '#3498DB', 'Misc': '#9B59B6',
+  'Pun': '#27AE60', 'Dark': '#E8412A',
+  'Spooky': '#E67E22', 'Christmas': '#E8412A'
+};
+
+const catLabels = {
+  'Programming': '💻 Tech', 'Misc': '🎲 Divers',
+  'Pun': '😏 Jeu de mots', 'Dark': '🖤 Sombre',
+  'Spooky': '👻 Spooky', 'Christmas': '🎄 Noël'
+};
+
+// French translations for joke categories
+const frenchPunchlines = {
+  single: 'Blague',
+  twopart: 'Question / Réponse'
+};
+
+async function fetchJokes() {
+  const btn = document.getElementById('fetchBtn');
+  btn.disabled = true; btn.textContent = '⏳ Chargement...';
+  const container = document.getElementById('jokes-container');
+  container.innerHTML = '<div class="joke-loading"><div class="spinner"></div></div>';
+
+  try {
+    const res = await fetch('https://v2.jokeapi.dev/joke/Any?amount=9&blacklistFlags=racist,sexist&lang=en&type=any');
+    const data = await res.json();
+    allJokes = data.jokes || [];
+    renderJokes();
+    showToast('9 nouvelles blagues chargées !', '😂');
+  } catch(e) {
+    // Fallback jokes in French
+    allJokes = [
+      {type:'twopart', category:'Pun', setup:"Pourquoi les plongeurs plongent-ils toujours en arrière ?", delivery:"Parce que sinon ils tomberaient dans le bateau !"},
+      {type:'twopart', category:'Misc', setup:"Pourquoi les oiseaux volent-ils vers le sud en hiver ?", delivery:"Parce que c'est trop loin à pied !"},
+      {type:'single', category:'Programming', joke:"Un programmeur passe la nuit à corriger un bug. Il s'y prend de 19h à 23h. Il le trouve à 23h01. Il s'endort content. Le bug était un point-virgule manquant."},
+      {type:'twopart', category:'Dark', setup:"Pourquoi les fantômes ne mentent-ils jamais ?", delivery:"Parce qu'on peut voir à travers eux !"},
+      {type:'twopart', category:'Pun', setup:"Qu'est-ce qu'un canif ?", delivery:"Un petit fien !"},
+      {type:'single', category:'Misc', joke:"J'ai demandé à mon chien ce que 2 moins 2 faisait. Il n'a rien dit. Il connaît la réponse."},
+    ];
+    renderJokes();
+    showToast('Blagues de secours chargées', '😄');
+  }
+
+  btn.disabled = false; btn.innerHTML = '🔄 Nouvelles blagues';
+}
+
+function renderJokes() {
+  const container = document.getElementById('jokes-container');
+  const filtered = currentFilter === 'all' ? allJokes : allJokes.filter(j => j.category === currentFilter);
+
+  if (!filtered.length) {
+    container.innerHTML = '<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:2rem">Aucune blague dans cette catégorie pour le moment.</p>';
+    return;
+  }
+
+  container.innerHTML = filtered.map((joke, i) => {
+    const cat = joke.category || 'Misc';
+    const color = catColors[cat] || 'var(--gold)';
+    const label = catLabels[cat] || cat;
+    if (joke.type === 'twopart') {
+      return `<div class="joke-item" style="animation-delay:${i*0.06}s">
+        <span class="joke-cat-tag" style="background:${color}22;color:${color}">${label}</span>
+        <div class="joke-setup">${escHtml(joke.setup)}</div>
+        <div class="joke-punchline">${escHtml(joke.delivery)}</div>
+      </div>`;
+    } else {
+      return `<div class="joke-item" style="animation-delay:${i*0.06}s">
+        <span class="joke-cat-tag" style="background:${color}22;color:${color}">${label}</span>
+        <div class="joke-setup">${escHtml(joke.joke || '')}</div>
+      </div>`;
+    }
+  }).join('');
+}
+
+function filterJokes(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderJokes();
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ── COMMUNITY POSTS ──
+const tagColors = {
+  'Blague': {bg:'rgba(245,200,66,0.12)', color:'#F5C842'},
+  'Satire': {bg:'rgba(232,65,42,0.12)', color:'#E8412A'},
+  'Absurde': {bg:'rgba(155,89,182,0.12)', color:'#9B59B6'},
+  'Anecdote': {bg:'rgba(52,152,219,0.12)', color:'#3498DB'},
+  'Réflexion': {bg:'rgba(42,189,168,0.12)', color:'#2ABDA8'},
+  'Humour Noir': {bg:'rgba(100,100,100,0.2)', color:'#999'},
+};
+
+const tagEmoji = {
+  'Blague':'🃏','Satire':'⚔️','Absurde':'🌀','Anecdote':'📖','Réflexion':'💭','Humour Noir':'🖤'
+};
+
+let posts = [
+  {
+    id:1, author:'LaMuse_Comique', title:'Pourquoi le rire est la meilleure médecine',
+    body:'Après 6 mois de thérapie par le rire, j\'ai réalisé que mon psychiatre était en fait un stand-upper raté. Mais au moins, je ris maintenant... de mes factures médicales.',
+    tag:'Réflexion', time:'Il y a 2h', likes:24, liked:false,
+    comments:[{author:'FouRire42', text:'Tellement vrai 😂'},{author:'ZeBlagueur', text:'Le twist final 👌'}]
+  },
+  {
+    id:2, author:'AbsurdisteN°1', title:'Mon moment absurde de la semaine',
+    body:'J\'ai demandé à Siri de me raconter une blague. Elle a répondu : « Je suis une intelligence artificielle, je n\'ai pas le sens de l\'humour. » Puis elle a ajouté : « Ha ha. » Voilà. C\'est ça, l\'absurde moderne.',
+    tag:'Absurde', time:'Il y a 4h', likes:41, liked:false,
+    comments:[{author:'PixelPhilosophe', text:'L\'ère du numérique résumée en 3 lignes.'}]
+  },
+  {
+    id:3, author:'LeChroniqueur', title:'Blague du lundi pour survivre à la semaine',
+    body:'Un homme entre chez le médecin : « Docteur, j\'ai l\'impression que tout le monde m\'ignore. » Le médecin répond : « Suivant ! »',
+    tag:'Blague', time:'Il y a 6h', likes:67, liked:false,
+    comments:[]
+  }
+];
+let nextId = 4;
+
+function renderPosts() {
+  const feed = document.getElementById('postsFeed');
+  feed.innerHTML = posts.map(p => {
+    const tc = tagColors[p.tag] || tagColors['Blague'];
+    const initials = p.author.slice(0,2).toUpperCase();
+    const commentsHtml = p.comments.map(c => `
+      <div class="comment-item">
+        <div class="comment-av">${c.author.slice(0,2).toUpperCase()}</div>
+        <div class="comment-bubble">
+          <div class="c-author">${escHtml(c.author)}</div>
+          <div class="c-text">${escHtml(c.text)}</div>
+        </div>
+      </div>`).join('');
+
+    return `<div class="post-card" id="post-${p.id}">
+      <div class="post-meta">
+        <div class="post-avatar">${initials}</div>
+        <div>
+          <div class="post-author">${escHtml(p.author)}</div>
+          <div class="post-time">${p.time}</div>
+        </div>
+        <span class="post-tag-badge" style="background:${tc.bg};color:${tc.color}">${tagEmoji[p.tag] || ''} ${p.tag}</span>
+      </div>
+      <div class="post-title">${escHtml(p.title)}</div>
+      <div class="post-body">${escHtml(p.body)}</div>
+      <div class="post-actions">
+        <button class="action-btn ${p.liked?'liked':''}" onclick="likePost(${p.id})">
+          ${p.liked?'❤️':'🤍'} <span>${p.likes}</span>
+        </button>
+        <button class="action-btn" onclick="toggleComments(${p.id})">
+          💬 <span>${p.comments.length} commentaire${p.comments.length!==1?'s':''}</span>
+        </button>
+      </div>
+      <div class="comments-section" id="comments-${p.id}">
+        ${commentsHtml}
+        <div class="comment-form">
+          <input type="text" placeholder="Votre commentaire..." id="cInput-${p.id}" maxlength="200" onkeydown="if(event.key==='Enter') submitComment(${p.id})">
+          <button class="comment-submit" onclick="submitComment(${p.id})">Envoyer</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function likePost(id) {
+  const p = posts.find(x => x.id === id);
+  if (!p) return;
+  p.liked = !p.liked;
+  p.likes += p.liked ? 1 : -1;
+  renderPosts();
+}
+
+function toggleComments(id) {
+  const el = document.getElementById(`comments-${id}`);
+  el.classList.toggle('open');
+}
+
+function submitComment(id) {
+  const input = document.getElementById(`cInput-${id}`);
+  const text = input.value.trim();
+  if (!text) return;
+  const p = posts.find(x => x.id === id);
+  p.comments.push({ author: 'Vous', text });
+  renderPosts();
+  document.getElementById(`comments-${id}`).classList.add('open');
+  showToast('Commentaire publié !', '💬');
+}
+
+function publishPost() {
+  const author = document.getElementById('postAuthor').value.trim();
+  const title = document.getElementById('postTitle').value.trim();
+  const body = document.getElementById('postBody').value.trim();
+  const tag = document.getElementById('postTag').value;
+
+  if (!author) { showToast('Entrez votre pseudo !', '⚠️'); return; }
+  if (!title) { showToast('Ajoutez un titre !', '⚠️'); return; }
+  if (!body || body.length < 10) { showToast('Le contenu est trop court !', '⚠️'); return; }
+
+  posts.unshift({ id: nextId++, author, title, body, tag, time: 'À l\'instant', likes: 0, liked: false, comments: [] });
+  renderPosts();
+
+  document.getElementById('postAuthor').value = '';
+  document.getElementById('postTitle').value = '';
+  document.getElementById('postBody').value = '';
+  document.getElementById('charCount').textContent = '0';
+
+  showToast('Publication réussie ! 🎉', '🚀');
+  document.getElementById('postsFeed').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ── INIT ──
+renderPosts();
+fetchJokes();
+</script>
+</body>
+</html>
